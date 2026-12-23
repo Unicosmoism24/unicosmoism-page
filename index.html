@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Explore the Church of Cosmic Oneness and the Order of Unicosmoism. Discover the eight doctrines of unity, universal love, spiritual growth, and cosmic harmony." />
   <title>The Church of Cosmic Oneness of the Order of Unicosmoism</title>
   <link rel="icon" href="favicon.png" type="image/png" />
 
@@ -111,6 +112,7 @@
     }
 
     nav.unicosmic-nav li {
+      max-width: 100%;
       display: flex;
       align-items: center;
     }
@@ -122,7 +124,8 @@
       transition: color 0.3s ease;
       display: flex;
       align-items: center;
-      white-space: nowrap;
+      min-width: 0;
+      overflow-wrap: anywhere;
     }
 
     nav.unicosmic-nav a:hover {
@@ -131,6 +134,7 @@
     }
 
     nav.unicosmic-nav img {
+      flex-shrink: 0;
       width: 18px;
       height: 18px;
       margin-right: 8px;
@@ -154,11 +158,6 @@
       animation: scroll-left 30s linear infinite;
     }
 
-    .scrolling-text a {
-      color: #80e0ff;
-      text-decoration: underline;
-    }
-
     @keyframes scroll-left {
       0% { transform: translateX(0); }
       100% { transform: translateX(-100%); }
@@ -166,13 +165,14 @@
 
     .center-image {
       text-align: center;
-      margin: 2rem 0;
+      width: 50%;
+      margin: 0 auto;
     }
 
     .center-image img {
       display: block;
       margin: 0 auto;
-      max-width: 100%;
+      width: 100%;
       height: auto;
       border-radius: 50%; 
     }
@@ -180,7 +180,6 @@
     @media (max-width: 600px) {
       header { flex-direction: column; gap: 1rem; }
       .header-logo { width: 60px; height: 60px; }
-      .center-image img { width: 70%; }
       .scrolling-text { font-size: 1rem; animation-duration: 20s; }
     }
 
@@ -250,36 +249,37 @@
       color: #aad;
       font-size: 0.9rem;
     }
+
   </style>
 </head>
 <body>
-  <div id="stars"></div>
+  <div id="stars" aria-hidden="true"></div>
 
   <audio autoplay loop id="bg-music" oncanplay="this.volume=0.05">
     <source src="celestial-short.mp3" type="audio/mpeg">
   </audio>
 
   <header>
-    <img src="earthsunmoon2.png" alt="Cosmic Logo" class="header-logo">
+    <img src="earthsunmoon2.png" alt="" class="header-logo">
     <div class="header-text">
       <h1>The Church of Cosmic Oneness</h1>
       <p>of the Order of Unicosmoism and the Unicosmic Way</p>
     </div>
-    <img src="earthsunmoon2.png" alt="Cosmic Logo" class="header-logo">
+    <img src="earthsunmoon2.png" alt="" class="header-logo">
   </header>
 
   <nav class="unicosmic-nav">
     <ul>
-      <li><a href="index.html"><img src="favicon.png" alt="Home"> Home</a></li>
-      <li><a href="about.html"><img src="favicon.png" alt="About"> About Unicosmoism & Rev. Johnson</a></li>
-      <li><a href="important-links.html"><img src="favicon.png" alt="Links"> Important Links</a></li>
-      <li><a href="eventcal.html"><img src="favicon.png" alt="Calendar"> Event Calendar & Moon Phases</a></li>
-      <li><a href="cosmic-visitors.html"><img src="favicon.png" alt="Visitors"> Cosmic Visitors</a></li>
-      <li><a href="unicosmic-teachings.html"><img src="favicon.png" alt="Book"> Unicosmic Teachings</a></li>
-      <li><a href="contact.html"><img src="favicon.png" alt="Contact"> Contact</a></li>
-      <li><a href="forum.html"><img src="favicon.png" alt="Forum"> Church Forum</a></li>
-      <li><a href="unicosmic-sacraments.html"><img src="favicon.png" alt="Sacraments"> Unicosmic Sacraments</a></li>
-      <li><a href="donate.html"><img src="favicon.png" alt="Donate"> Donate</a></li>
+      <li><a href="index.html"><img src="favicon.png" alt=""> Home</a></li>
+      <li><a href="about.html"><img src="favicon.png" alt=""> About Unicosmoism & Rev. Johnson</a></li>
+      <li><a href="important-links.html"><img src="favicon.png" alt=""> Important Links</a></li>
+      <li><a href="eventcal.html"><img src="favicon.png" alt=""> Event Calendar & Moon Phases</a></li>
+      <li><a href="cosmic-visitors.html"><img src="favicon.png" alt=""> Cosmic Visitors</a></li>
+      <li><a href="unicosmic-teachings.html"><img src="favicon.png" alt=""> Unicosmic Teachings</a></li>
+      <li><a href="contact.html"><img src="favicon.png" alt=""> Contact</a></li>
+      <li><a href="forum.html"><img src="favicon.png" alt=""> Church Forum</a></li>
+      <li><a href="unicosmic-sacraments.html"><img src="favicon.png" alt=""> Unicosmic Sacraments</a></li>
+      <li><a href="donate.html"><img src="favicon.png" alt=""> Donate</a></li>
     </ul>
   </nav>
 
@@ -289,8 +289,8 @@
   </div>
 </div>
 
-  <div class="center-image" style="width: 50%; margin: 0 auto; text-align: center;">
-    <img src="earthsunmoon2.png" alt="Earth, Sun, and Moon" style="width: 100%;" />
+  <div class="center-image">
+    <img src="earthsunmoon2.png" alt="Earth, Sun, and Moon" fetchpriority="high" />
     <div style="font-size: 11px; color: #d0eaff; margin-top: 8px; letter-spacing: 1px;">
         THE CELESTIAL TRIAD SPIRAL
     </div>
@@ -302,7 +302,7 @@
       height="315" 
       src="https://www.youtube.com/embed/rb5wv0dyGPg" 
       title="A Brief Introduction to Knowing Yourself" 
-      frameborder="0" 
+      frameborder="0" referrerpolicy="strict-origin-when-cross-origin" 
       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
       allowfullscreen>
     </iframe>
@@ -389,29 +389,50 @@
   </footer>
 
   <div style="text-align:center; margin: 2rem 0;">
-    <a href="https://www.hitwebcounter.com" target="_blank">
-      <img src="https://hitwebcounter.com/counter/counter.php?page=20827485&style=0010&nbdigits=5&type=page&initCount=0" title="Counter Widget" alt="Visit counter" border="0" />
+    <a href="https://www.hitwebcounter.com" target="_blank" rel="noopener">
+      <img src="https://www.hitwebcounter.com/counter/counter.php?page=20827485&style=0010&nbdigits=5&type=page&initCount=0" title="Counter Widget" alt="Visit counter" style="border: 0;" />
     </a>
   </div>
 
   <script>
     const starCount = 150;
     const starsContainer = document.getElementById('stars');
+    const fragment = document.createDocumentFragment();
     for (let i = 0; i < starCount; i++) {
       const star = document.createElement('div');
       star.className = 'star';
       star.style.top = `${Math.random() * 100}%`;
       star.style.left = `${Math.random() * 100}%`;
       star.style.animationDuration = `${1 + Math.random() * 2}s`;
-      starsContainer.appendChild(star);
+      fragment.appendChild(star);
     }
 
-    document.addEventListener('click', () => {
-      const audio = document.getElementById('bg-music');
-      if (audio && audio.paused) {
-        audio.play();
+    starsContainer.appendChild(fragment);
+
+    const music = document.getElementById('bg-music');
+    music.volume = 0.05;
+
+    function stopListening() {
+      document.removeEventListener('click', startMusic);
+      document.removeEventListener('keydown', startMusic);
+    }
+
+    async function startMusic(event) {
+      if (event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
+      try {
+        if (music.paused) await music.play();
+        stopListening();
+      } catch (error) {
+        // Keep listening so the next interaction can retry playback.
+        console.debug('Music playback unavailable:', error);
       }
-    }, { once: true });
+    }
+
+    if (music.paused) {
+      music.addEventListener('playing', stopListening, { once: true });
+      document.addEventListener('click', startMusic);
+      document.addEventListener('keydown', startMusic);
+    }
   </script>
 </body>
 </html>
