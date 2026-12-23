@@ -61,48 +61,8 @@
       justify-content: center;
     }
 
-    .sacred-image {
-      position: absolute;
-      width: 80%;
-      height: auto;
-      z-index: 1;
-      filter: drop-shadow(0 0 15px rgba(126, 200, 227, 0.4));
-    }
-
-    .triad-svg {
-      position: absolute;
-      width: 100%;
-      height: 100%;
-      z-index: 2;
-      filter: drop-shadow(0 0 15px rgba(0, 242, 255, 0.6));
-      animation: slowRotate 30s linear infinite;
-      pointer-events: none;
-    }
-
-    @keyframes slowRotate {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    .spiral-path {
-      fill: none;
-      stroke: #00f2ff;
-      stroke-width: 2.5;
-      stroke-linecap: round;
-      opacity: 0.7;
-    }
-
-    .core-glow {
-      fill: #fff200;
-      filter: blur(3px);
-      animation: coreBreath 4s ease-in-out infinite;
-    }
-
-    @keyframes coreBreath {
-      0%, 100% { r: 6; opacity: 0.5; }
-      50% { r: 10; opacity: 0.9; }
-    }
-
+    .meditation-display {isolation:isolate;mask-image:radial-gradient(circle closest-side,#000 89%,transparent 100%);}
+    .meditation-display canvas,.meditation-display .sacred-image {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
     h2 {
       color: #b0ffff;
       text-shadow: 0 0 8px #8fd;
@@ -252,7 +212,74 @@
       #backToTop { bottom: 12px; right: 12px; padding: 10px 14px; }
       body { padding-bottom: 3rem; }
     }
-  </style>
+
+    .room-entry { text-align:center; margin: 0 -1rem; }
+    .room-entry p, #roomSetup p { color:#b4cde5; font-size:.96rem; margin:.65rem 0; }
+    #sanctuary {
+      border:0; margin:0; padding:0; width:100%; height:100%; max-width:none; max-height:none;
+      color:#dfedff; background:radial-gradient(ellipse at 50% 35%,#11295a 0%,#070e2d 42%,#020412 78%);
+      text-align:center; font:inherit; overscroll-behavior:contain; color-scheme:dark;
+    }
+    #sanctuary::backdrop { background:#020412; }
+    html:has(#sanctuary[open]) { overflow:hidden; }
+    .night { position:fixed; inset:0; pointer-events:none; overflow:hidden; }
+    .room-shell { position:relative; display:flex; flex-direction:column; box-sizing:border-box;
+      min-height:100%; padding:clamp(12px,2vw,26px); }
+    .room-tools,.sound-row,.session-actions,.minutes {display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:12px;}
+    .room-tools {justify-content:space-between;}
+    .room-center { margin:auto; padding:10px 0; width:min(100%,510px); }
+    #roomTitle {border:0; margin:0 0 1rem; padding:0; font-size:clamp(1.55rem,4vw,2.1rem); letter-spacing:.045em; line-height:1.2;}
+    #roomArt {position:relative; width:min(80vw,38vh,435px);margin:auto;aspect-ratio:1;}
+    #sanctuary[data-session] #roomArt {width:min(86vw,54vh,580px);}
+    #roomArt .meditation-display {width:100%;margin:0;}
+    #roomArt .orbit {position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;}
+    #roomArt:before {content:"";position:absolute;inset:-12%;background:radial-gradient(closest-side,#2461c788,transparent);}
+    #breathCue {font-size:1.55rem; color:#ffdfaa; margin-top:.6rem; line-height:1.3;}
+    #roomTime {font-size:2rem; font-variant-numeric:tabular-nums; letter-spacing:.08em;line-height:1.35;}
+    #roomSetup fieldset {border:0;padding:0;margin:.35rem 0;}
+    #roomSetup legend {margin:0 auto .3rem; color:#addaee;}
+    #sanctuary button,.room-entry button,#sanctuary select,.minutes span {
+      font:inherit; line-height:1.25; cursor:pointer; color:#bdeaff; background:#081433;
+      border:1px solid #5485a5; border-radius:30px; padding:10px 16px; min-height:42px;
+    }
+    #sanctuary button:hover,.room-entry button:hover,.minutes span:hover {border-color:white;box-shadow:0 0 16px #66ceff44;}
+    #sanctuary .luminous,.room-entry .luminous,.minutes input:checked + span {
+      background:linear-gradient(120deg,#baf5ff,#80d0fa);color:#051534;border-color:#b7faff;box-shadow:0 0 20px #68dcff38;}
+    .minutes label {position:relative;}
+    .minutes input {position:absolute;inset:0;opacity:0;cursor:pointer;margin:0;width:100%;height:100%;}
+    .minutes span {box-sizing:border-box;display:block;min-width:48px;}
+    .minutes input:focus-visible + span,#sanctuary :focus-visible,.room-entry :focus-visible {outline:2px solid #ffe1a8;outline-offset:4px;}
+    .session-actions {margin:1rem 0;}
+    .sound-row {gap:8px 18px; margin-top:10px;font-size:.96rem;}
+    .sound-row label {display:inline-flex;align-items:center;gap:6px;cursor:pointer;}
+    .sound-row input {accent-color:#8ae5ff; cursor:pointer;}
+    .sound-row input[type=range] {width:94px;}
+    #roomNotice {color:#ffdc97;}
+    #sanctuary[data-paused] * { animation-play-state:paused; }
+    html.motion-off .star {animation:none;}
+    #sanctuary #motionSwitch {font-size:.88rem;padding:6px 10px;}
+    @media(max-width:480px){.room-tools{gap:4px;}#sanctuary .room-tools button{font-size:13px!important;padding:6px!important;}}
+    #sanctuary {overflow-x:hidden;}
+    #roomArt:before {inset:-6%;}
+    #roomArt {width:min(78vw,clamp(174px,calc(100dvh - 545px),435px));}
+    #sanctuary[data-session] #roomArt {width:min(86vw,clamp(218px,calc(100dvh - 402px),580px));}
+    @media(max-height:810px){
+      .room-shell {padding:10px 14px;}
+      .room-center {padding:5px 0;}
+      #roomTitle {margin-bottom:.38rem;font-size:1.55rem;}
+      .session-actions {margin:.65rem 0;}
+      #breathCue {margin-top:.28rem;}
+      .sound-row {margin-top:6px;}
+      #roomSetup p {margin:.3rem 0;}
+      #roomTime {font-size:1.65rem;}
+    }
+    @media(min-width:650px) and (max-height:810px){
+      #sanctuary[data-session] #roomArt {width:clamp(225px,calc(100dvh - 340px),455px);}
+      #roomArt {width:clamp(180px,calc(100dvh - 490px),330px);}
+    }
+    @media(max-width:380px){.room-tools button {font-size:.88rem;padding:8px 10px!important;}}
+    @media(max-width:340px){.minutes {gap:6px;}}
+    </style>
 </head>
 <body>
   <div id="stars"></div>
@@ -289,22 +316,67 @@
     <h2>Meditation Exercise: The Celestial Triad</h2>
     
     <div class="meditation-display">
-      <img src="earthsunmoon2.png" alt="Celestial Triad Symbol" class="sacred-image">
-      
-      <svg class="triad-svg" viewBox="0 0 200 200">
-        <g transform="translate(100,100)">
-          <path class="spiral-path" d="M0,0 C20,-40 60,-20 60,20 C60,60 10,80 -40,60 C-80,40 -90,-20 -60,-60" />
-          <path class="spiral-path" d="M0,0 C20,-40 60,-20 60,20 C60,60 10,80 -40,60 C-80,40 -90,-20 -60,-60" transform="rotate(120)" />
-          <path class="spiral-path" d="M0,0 C20,-40 60,-20 60,20 C60,60 10,80 -40,60 C-80,40 -90,-20 -60,-60" transform="rotate(240)" />
-          
-          <circle class="core-glow" cx="0" cy="0" r="8" />
-          <circle cx="0" cy="0" r="4" fill="#fff" />
-        </g>
-      </svg>
+      <img class="sacred-image" src="enhancedcts.png" alt="The Sun, Earth and Moon surrounding a luminous spiral">
+
     </div>
 
+    <div class="room-entry">
+      <button id="enterRoom" class="luminous" type="button" aria-haspopup="dialog">Enter the Meditation Room</button>
+      <p>5 to 30 minutes · Music, spoken cues or silence</p>
+    </div>
+
+    <dialog id="sanctuary" aria-labelledby="roomTitle">
+      <div class="night" aria-hidden="true"></div>
+      <div class="room-shell">
+        <div class="room-tools">
+          <button id="expandRoom" type="button">Full screen</button>
+          <button id="motionSwitch" type="button">Motion: On</button>
+          <button id="leaveRoom" type="button">Leave room ×</button>
+        </div>
+        <div class="room-center">
+          <h2 id="roomTitle">Meditation Room</h2>
+          <div id="roomArt" aria-hidden="true">
+            <svg class="orbit" viewBox="0 0 400 400">
+              <circle cx="200" cy="200" r="194" fill="none" stroke="#9fdfff38"/>
+              <circle id="progressArc" cx="200" cy="200" r="194" fill="none" stroke="#ffdc97" stroke-width="2.5" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" transform="rotate(-90 200 200)"/>
+            </svg>
+          </div>
+          <div id="breathCue" role="status">Settle in</div>
+          <div id="roomTime" role="timer">05:00</div>
+          <div id="roomSetup">
+            <fieldset><legend>Minutes</legend>
+              <div class="minutes">
+                <label><input type="radio" name="minutes" value="5" checked><span>5</span></label>
+                <label><input type="radio" name="minutes" value="10" ><span>10</span></label>
+                <label><input type="radio" name="minutes" value="15" ><span>15</span></label>
+                <label><input type="radio" name="minutes" value="30" ><span>30</span></label>
+              </div>
+            </fieldset>
+            <p>Inhale 5s · Optional hold 3s · Exhale 7s<br>Follow your own pace whenever you prefer.</p>
+          </div>
+          <div class="session-actions">
+            <button type="button" class="luminous" id="beginRoom">Begin meditation</button>
+            <button type="button" id="stopRoom" hidden>End session</button>
+          </div>
+          <div class="sound-row">
+            <select aria-label="Background sound" id="soundscape">
+              <option value="celestial-short.mp3">Celestial</option>
+              <option value="cosmic-visitors-ambient.mp3">Cosmic Visitors</option>
+              <option value="">Silence</option>
+            </select>
+            <label>Volume <input type="range" min="0" max="100" value="5" id="roomVolume"></label>
+          </div>
+          <div class="sound-row">
+            <label><input type="checkbox" id="voiceCues"> Spoken cues</label>
+            <label><input type="checkbox" id="endBell" checked> Closing bell</label>
+          </div>
+          <div id="roomNotice" role="status"></div>
+        </div>
+      </div>
+    </dialog>
+
     <div class="meditation-guide">
-      <p>For this meditation exercise, I've overlayed this animation onto the church's symbol; the Celestial Triad Spiral, to represent the movement of the planets around the Sun along with the star's movements around the galaxy.</p>
+      <p>Enter the Meditation Room to follow the pulsing light at the heart of the Celestial Triad Spiral, or use the still image above to meditate at your own pace.</p>
       
       <p><strong>Instructions:</strong></p>
       <p>Disclaimer: The below meditation methods are used by me personally, and I have learned these techniques from various practioners of different meditative styles. It really comes down to doing it how YOU feel comfortable. If you're already experienced in meditation, feel free to use your own techniques!</p>
@@ -318,7 +390,7 @@
 
   <p style="text-align: center; color: #aad; margin-top: 1rem; font-size: 0.85rem;">
     This site will be under constant construction, so please expect more content. <br>
-    Site last updated: 12/23/2026 - Updated the header, navigation and footer and added a Back to Top button across the site.
+    Site last updated: 12/23/2026 - Added the interactive Meditation Room to Unicosmic Sacraments.
   </p>
 
   <footer>
@@ -361,10 +433,262 @@
       star.style.animationDuration = `${2 + Math.random() * 3}s`;
       starsContainer.appendChild(star);
     }
-    document.addEventListener('click', () => {
-      const audio = document.getElementById('bg-music');
-      if (audio && audio.paused) audio.play();
-    }, { once: true });
+    (() => {
+      const byId = id => document.getElementById(id);
+      const room = byId('sanctuary'), pageMusic = byId('bg-music');
+      const start = byId('beginRoom'), stop = byId('stopRoom'), setup = byId('roomSetup');
+      const cue = byId('breathCue'), clock = byId('roomTime'), arc = byId('progressArc');
+      const track = byId('soundscape'), volume = byId('roomVolume');
+      const voice = byId('voiceCues'), bell = byId('endBell'), notice = byId('roomNotice');
+      const expand = byId('expandRoom'), music = new Audio();
+      music.loop = true;
+      const art = document.querySelector('main > .meditation-display').cloneNode(true);
+      art.append(document.createElement('canvas'));
+      byId('roomArt').append(art);
+      
+      room.querySelector('.night').append(...Array.from(starsContainer.children, star => star.cloneNode(true)));
+      let motion = true;
+      byId('motionSwitch').onclick = () => {
+        motion = !motion;
+        byId('motionSwitch').textContent = motion ? 'Motion: On' : 'Motion: Off';
+        document.documentElement.classList.toggle('motion-off', !motion);
+        room.toggleAttribute('data-still', !motion);
+      };
+      const speech = window.speechSynthesis;
+      if (!speech || !window.SpeechSynthesisUtterance) voice.parentElement.hidden = true;
+      const Context = window.AudioContext || window.webkitAudioContext;
+      if (!Context) bell.parentElement.hidden = true;
+      let context, state = 'ready', elapsed = 0, since = 0, timer, lastPhase, restoreMusic;
+      let breath = 0;
+      function animateTriad(host, inRoom) {
+        const canvas = host.querySelector('canvas'), ctx = canvas.getContext('2d');
+        if (!ctx) return;
+        const tau = 2*Math.PI, {sin,cos,pow,random} = Math;
+        let time=0, previous=0, visible=false, frame=0;
+        const dust=Array.from({length:1800},(_,i)=>({
+          arm:i%3, r:pow(random(),.78), drift:random(), z:random()-.5,
+          jitter:(random()+random()+random()-1.5), size:.28+random()**4*1.4
+        }));
+        const colors=['#93eaff','#e4f6ff','#92aaff','#ffda94','#aaa3ff'];
+        function halo(x,y,r,color,alpha) {
+          const g=ctx.createRadialGradient(x,y,0,x,y,r);
+          g.addColorStop(0,color);g.addColorStop(.28,color+'77');g.addColorStop(1,color+'00');
+          ctx.globalAlpha=alpha;ctx.fillStyle=g;ctx.fillRect(x-r,y-r,2*r,2*r);
+        }
+        function glint(x,y,r,color,k) {
+          halo(x,y,r,color,k);
+          ctx.fillStyle='#fffbed';ctx.globalAlpha=k;
+          ctx.beginPath();
+          for(let j=0;j<8;j++){
+            const d=j%2?r*.065:r*(j%4===0?1.4:.9);
+            ctx.lineTo(x+d*cos(j*tau/8),y+d*sin(j*tau/8));
+          }
+          ctx.closePath();ctx.fill();
+        }
+        function paint(now) {
+          frame=0;
+          if(!visible||document.hidden||(!inRoom && room.open)) return;
+          const still=!motion || (inRoom && state==='paused');
+          if(!still) frame=requestAnimationFrame(paint);
+          if(previous && now-previous<32 && !still)return;
+          if(!still)time+=Math.min(.08,(now-previous)/1000);
+          previous=now;
+          const size=Math.min(1440,Math.ceil(host.clientWidth*Math.min(2,Math.max(1.6,devicePixelRatio||1))));
+          if(!size)return;
+          if(canvas.width!==size)canvas.width=canvas.height=size;
+          const t=time, phase=t%15;
+          const h=phase<5?phase/5:phase<8?1:(15-phase)/7;
+          const pulse=!motion ? .35 : inRoom&&state!=='ready'?breath:(1-cos(Math.PI*h))/2;
+          ctx.setTransform(size/540,0,0,size/540,size/2,size/2);
+          ctx.clearRect(-270,-270,540,540);
+          ctx.globalCompositeOperation='source-over';
+          const shade=ctx.createRadialGradient(0,0,38,0,0,97);
+          shade.addColorStop(0,'#02061af2');shade.addColorStop(.62,'#040c27cc');shade.addColorStop(1,'#03112e00');
+          ctx.globalAlpha=1;ctx.fillStyle=shade;ctx.fillRect(-98,-98,196,196);
+          ctx.globalCompositeOperation='lighter';
+          // Seeded spiral arms in a slowly precessing disk. Project depth into screen space.
+          const inclination=.44+.14*sin(t*.12), turn=t*.092;
+          const ci=cos(inclination), si=sin(inclination),ct=cos(turn),st=sin(turn);
+          for(let arm=0;arm<3;arm++){
+            for(let j=0;j<95;j++){
+              const d=j/95,r=9+82*d,angle=arm*tau/3+5.2*Math.log(1+d*2.8)-t*.58;
+              const x=r*cos(angle),y=r*sin(angle)*ci,k=365/(365-r*sin(angle)*si);
+              halo((x*ct-y*st)*k,(x*st+y*ct)*k,6+7*d,arm===1?'#78dfff':'#728fff',.42*(1-d*d)*k);
+            }
+          }
+          for(let i=0;i<dust.length;i++){
+            const p=dust[i],d=p.r,rad=7+d*91;
+            const angle=p.arm*tau/3+5.2*Math.log(1+d*2.8)-t*.58+p.jitter*(.21+d*.45)+.09*sin(t*.65+8*d);
+            const X=rad*cos(angle),Y=rad*sin(angle),Z=p.z*(6+16*d)+sin(angle*2+t*.29)*d*6;
+            const y=Y*ci-Z*si, depth=Y*si+Z*ci, k=365/(365-depth);
+            const u=(X*ct-y*st)*k,v=(X*st+y*ct)*k;
+            ctx.globalAlpha=Math.min(1,(1-d*d)*(.62+.31*sin(t*.96+p.drift*65))*k);
+            ctx.fillStyle=colors[i%5];
+            const w=p.size*k*1.35;
+            ctx.fillRect(u,v,w,w);
+          }
+          // Corona and foreground stardust
+          halo(0,-187,89,'#ff771b',.14+.05*sin(t*.95));
+          for(let i=0;i<76;i++){
+            const p=dust[i],q=(p.drift+t*.057)%1,angle=t*.025+73*p.r;
+            const r=126+q*140;
+            const x=r*cos(angle),y=r*sin(angle);
+            if(i%9===0) glint(x,y,3+p.size*3,'#b2cfff',sin(q*Math.PI)*.6);
+            else {ctx.globalAlpha=sin(q*Math.PI)*.68;ctx.fillStyle=colors[i%5];ctx.fillRect(x,y,p.size,p.size);}
+          }
+          const R=9+27*pulse;
+          halo(0,0,R*2.5,'#439eff',.56);
+          halo(0,0,R*1.4,'#ffd18b',.83);
+          ctx.globalCompositeOperation='source-over';
+          const pearl=ctx.createRadialGradient(-R*.22,-R*.26,0,0,0,R);
+          pearl.addColorStop(0,'#fffefa');pearl.addColorStop(.46,'#fff5d9');pearl.addColorStop(.82,'#ffce82c9');pearl.addColorStop(1,'#fff8d921');
+          ctx.globalAlpha=.95;ctx.fillStyle=pearl;ctx.beginPath();ctx.arc(0,0,R,0,tau);ctx.fill();
+          ctx.strokeStyle='#fff7cf';ctx.lineWidth=.8;ctx.globalAlpha=.6;ctx.stroke();
+        }
+        function wake(){if(!frame&&visible&&!document.hidden)frame=requestAnimationFrame(paint)}
+        new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;wake()}).observe(host);
+        new ResizeObserver(wake).observe(host);
+        document.addEventListener('visibilitychange',wake);
+        
+        new MutationObserver(wake).observe(room,{attributes:true});
+      }
+
+      animateTriad(art,true);
+      const duration = () => Number(room.querySelector('input[name=minutes]:checked').value) * 60000;
+      const silent = () => !track.value || Number(volume.value) === 0;
+      const level = () => Number(volume.value) / 100;
+      function say(words) {
+        if (!voice.checked || silent() || !speech || document.hidden) return;
+        speech.cancel();
+        const line = new SpeechSynthesisUtterance(words);
+        line.lang = 'en-US';
+        line.rate = 0.85;
+        line.volume = Math.min(1, level() * 3);
+        speech.speak(line);
+      }
+      function chime() {
+        if (!context || !bell.checked || silent()) return;
+        for (const hz of [523.25, 784.88, 1046.5]) {
+          const tone = context.createOscillator(), gain = context.createGain(), now = context.currentTime;
+          tone.frequency.value = hz;
+          gain.gain.setValueAtTime(0, now);
+          gain.gain.linearRampToValueAtTime(level() * 0.32, now + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.00001, now + 4);
+          tone.connect(gain).connect(context.destination);
+          tone.start(); tone.stop(now + 4.1);
+        }
+      }
+      function sound() {
+        notice.textContent = '';
+        voice.disabled = bell.disabled = silent();
+        if (silent() || !voice.checked) speech?.cancel();
+        if (silent() && context) { context.close(); context = null; }
+        music.volume = level();
+        if (state !== 'running' || silent()) { music.pause(); return; }
+        if (music.getAttribute('src') !== track.value) music.src = track.value;
+        if (music.paused) music.play().catch(error => {
+          if (state === 'running' && !silent() && error.name !== 'AbortError')
+            notice.textContent = 'Music unavailable. Your timer will continue.';
+        });
+        if (bell.checked && Context) {
+          try {
+            context ||= new Context();
+            if (context.state === 'suspended') context.resume().catch(() => {});
+          } catch { notice.textContent = 'Closing bell unavailable on this device.'; }
+        }
+      }
+      function showTime(ms) {
+        const seconds = Math.ceil(ms / 1000);
+        clock.textContent = [Math.floor(seconds/60), seconds%60].map(v => String(v).padStart(2,'0')).join(':');
+        arc.setAttribute('stroke-dashoffset', String(ms / duration()));
+      }
+      function finish(complete = false) {
+        clearInterval(timer);
+        state = 'ready'; elapsed = 0; lastPhase = null;
+        music.pause();
+        if (music.readyState) music.currentTime = 0;
+        speech?.cancel();
+        room.removeAttribute('data-session');
+        room.removeAttribute('data-paused');
+        setup.hidden = false; stop.hidden = true;
+        start.textContent = 'Begin meditation';
+        cue.textContent = complete ? 'Meditation complete' : 'Settle in';
+        breath=0;
+        showTime(complete ? 0 : duration());
+        notice.textContent = '';
+        if (complete) chime();
+      }
+      function tick() {
+        const ms = elapsed + Date.now() - since;
+        if (ms >= duration()) { finish(true); return; }
+        showTime(duration() - ms);
+        // Each 15-second cycle ends with a complete exhale.
+        const cycle = ms % 15000;
+        const phase = cycle < 5000 ? 'Breathe in' : cycle < 8000 ? 'Hold gently' : 'Breathe out';
+        if (phase !== lastPhase) {
+          lastPhase = phase;
+          cue.textContent = phase;
+          say(phase);
+        }
+        const fullness = cycle < 5000 ? cycle / 5000 :
+          cycle < 8000 ? 1 : (15000 - cycle) / 7000;
+        breath = (1 - Math.cos(Math.PI * fullness))/2;
+      }
+      start.onclick = () => {
+        if (state === 'running') {
+          elapsed += Date.now() - since;
+          if (elapsed >= duration()) return finish(true);
+          clearInterval(timer); state = 'paused';
+          music.pause(); speech?.cancel();
+          room.setAttribute('data-paused','');
+          cue.textContent = 'Paused'; start.textContent = 'Resume';
+          return;
+        }
+        state = 'running'; since = Date.now(); lastPhase = null;
+        room.setAttribute('data-session','');
+        room.removeAttribute('data-paused');
+        setup.hidden = true; stop.hidden = false;
+        start.textContent = 'Pause';
+        sound(); tick(); timer = setInterval(tick, 80);
+      };
+      stop.onclick = () => { finish(); start.focus(); };
+      setup.onchange = () => { cue.textContent = 'Settle in'; showTime(duration()); };
+      track.onchange = volume.oninput = bell.onchange = voice.onchange = sound;
+      expand.hidden = !document.fullscreenEnabled || !document.documentElement.requestFullscreen;
+      expand.onclick = async () => {
+        try {
+          // A modal dialog cannot itself enter the Fullscreen API.
+          if (document.fullscreenElement) await document.exitFullscreen();
+          else await document.documentElement.requestFullscreen();
+        } catch { notice.textContent = 'Full screen is unavailable. You can continue here.'; }
+      };
+      document.addEventListener('fullscreenchange', () => {
+        expand.textContent = document.fullscreenElement ? 'Exit full screen' : 'Full screen';
+      });
+      let alreadyFull;
+      const resumePage = () => pageMusic.play().catch(() => {});
+      document.addEventListener('click', event => {
+        if (!room.open && !room.contains(event.target) && pageMusic.paused) resumePage();
+      }, {once:true});
+      byId('enterRoom').onclick = () => {
+        restoreMusic = !pageMusic.paused;
+        alreadyFull = !!document.fullscreenElement;
+        pageMusic.pause();
+        room.showModal();
+        room.scrollTop = 0;
+        sound();
+      };
+      pageMusic.addEventListener('play', () => { if (room.open) pageMusic.pause(); });
+      byId('leaveRoom').onclick = () => room.close();
+      room.addEventListener('close', () => {
+        const resume = restoreMusic && !silent();
+        finish();
+        if (context) { context.close(); context = null; }
+        if (!alreadyFull && document.fullscreenElement) document.exitFullscreen().catch(() => {});
+        if (resume) resumePage();
+      });
+
+    })();
   </script>
 </body>
 </html>
